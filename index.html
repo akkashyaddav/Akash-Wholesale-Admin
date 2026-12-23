@@ -191,6 +191,46 @@ body.admin-standalone #loginPanel{max-width:520px;margin:7vh auto!important;back
 body.admin-standalone #categoryManagementView .category-admin-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;border:1px solid var(--aw-line);border-radius:12px;margin:8px 0;background:#fff}
 @media(max-width:760px){body.admin-standalone main{padding:12px!important}body.admin-standalone #adminPanel{grid-template-columns:1fr;gap:12px}body.admin-standalone #adminPanel>.sectiontitle{grid-column:1;padding:17px!important}body.admin-standalone #adminStatus{grid-column:1}body.admin-standalone #adminPanel>.admin-tabs{grid-column:1;grid-row:auto;position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}body.admin-standalone #adminPanel>.admin-tabs .admin-tab{padding:10px!important;font-size:13px!important}body.admin-standalone #adminPanel>.hint{grid-column:1;grid-row:auto}body.admin-standalone #adminPanel>#productManagementView,body.admin-standalone #adminPanel>#ordersManagementView,body.admin-standalone #adminPanel>#customerManagementView,body.admin-standalone #adminPanel>#dashboardManagementView,body.admin-standalone #adminPanel>#stockManagementView,body.admin-standalone #adminPanel>#couponManagementView,body.admin-standalone #adminPanel>#categoryManagementView{grid-column:1;grid-row:auto;padding:16px!important}body.admin-standalone #productManagementView>.admin-tabs{flex-wrap:wrap}body.admin-standalone #categoryManagementView .category-admin-row{align-items:flex-start;flex-wrap:wrap}}
 
+
+/* Final polish: remove inherited dark panel shell and make the workspace marketplace-light */
+body.admin-standalone #adminPanel.panel,
+body.admin-standalone main>#adminPanel.panel{
+ background:transparent!important;background-color:transparent!important;
+ border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important;
+ color:#17243a!important;
+}
+body.admin-standalone #profilePanel.panel{
+ background:transparent!important;border:0!important;box-shadow:none!important;
+}
+body.admin-standalone #adminPanel>.sectiontitle{display:flex!important;align-items:center;justify-content:space-between;gap:16px}
+body.admin-standalone #adminPanel>.sectiontitle h2{margin:0!important}
+body.admin-standalone #adminPanel>.admin-tabs{
+ background:#fff!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ border:1px solid #e4eaf2!important;box-shadow:0 5px 22px #19365a0a!important;
+}
+body.admin-standalone #adminPanel>.admin-tabs .admin-tab{
+ display:flex!important;align-items:center!important;min-height:46px!important;
+ border:1px solid transparent!important;background:#f5f7fb!important;color:#43536a!important;
+ border-radius:10px!important;text-align:left!important;
+}
+body.admin-standalone #adminPanel>.admin-tabs .admin-tab.active{
+ background:#eaf2ff!important;color:#145fd1!important;border-color:#cfe0ff!important;
+ box-shadow:none!important;
+}
+body.admin-standalone #adminPanel>.hint{box-shadow:none!important}
+body.admin-standalone #adminPanel>#categoryManagementView,
+body.admin-standalone #adminPanel>#productManagementView,
+body.admin-standalone #adminPanel>#ordersManagementView,
+body.admin-standalone #adminPanel>#customerManagementView,
+body.admin-standalone #adminPanel>#dashboardManagementView,
+body.admin-standalone #adminPanel>#stockManagementView,
+body.admin-standalone #adminPanel>#couponManagementView{
+ background:#fff!important;color:#17243a!important;
+}
+@media(max-width:760px){
+ body.admin-standalone #adminPanel>.admin-tabs{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+
 </style>
 </head>
 <body class="admin-standalone">
