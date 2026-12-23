@@ -259,6 +259,7 @@ body.admin-standalone .hint{border-radius:13px}
 body.admin-standalone button:focus-visible,body.admin-standalone input:focus-visible,body.admin-standalone select:focus-visible,body.admin-standalone textarea:focus-visible{outline:2px solid #55a5ff;outline-offset:2px}
 @media(max-width:650px){body.admin-standalone #profilePanel{padding:0 10px!important;margin:10px auto!important}body.admin-standalone #adminPanel{border-radius:16px!important;padding:14px!important}body.admin-standalone .admin-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}body.admin-standalone .admin-tab{padding:10px 7px;font-size:12px}body.admin-standalone .admin-list-head{display:block}body.admin-standalone #adminProductSearch{max-width:none;margin:10px 0}body.admin-standalone .product-admin-row{grid-template-columns:minmax(0,1fr) auto auto}body.admin-standalone .product-admin-row button{min-width:0;padding:9px 10px;font-size:12px}}
 </style>
+<link rel="manifest" href="./manifest.json"><link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
 </head>
 <body class="admin-standalone">
 <header><div class="head"><div><h1>Akash Wholesale</h1><div class="tag">Quality Products • Wholesale & Retail</div></div></div></header>
@@ -854,6 +855,10 @@ Notes: ${$("buyerNote").value.trim()}`;
   document.querySelectorAll("[data-admin-view]").forEach(b=>b.onclick=()=>{adminView=b.dataset.adminView;document.querySelectorAll("[data-admin-view]").forEach(x=>x.classList.toggle("active",x===b));renderAdmin()});
   document.querySelectorAll("[data-product-store]").forEach(b=>b.onclick=()=>{productStoreView=b.dataset.productStore;document.querySelectorAll("[data-product-store]").forEach(x=>x.classList.toggle("active",x===b));renderAdmin()});
   onSnapshot(query(collection(db,"products"),orderBy("name")),snap=>{products=snap.docs.map(d=>({id:d.id,...d.data()}));renderProducts();renderCart();renderWishlist();renderCompare();if($("categoryPanel").classList.contains("active"))renderCategoryTiles();if(isAdmin)renderAdmin()},err=>{$("products").innerHTML="<p>Unable to load products. Please try again later.</p>";console.error(err)});
+</script>
+
+<script>
+if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(error => console.warn("App mode is unavailable:", error))); }
 </script>
 </body>
 </html>
